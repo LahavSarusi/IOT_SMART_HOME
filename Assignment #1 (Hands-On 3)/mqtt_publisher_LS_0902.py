@@ -44,18 +44,15 @@ client.on_connect = on_connect
 client.on_disconnect = on_disconnect
 client.on_log = on_log
 
-# הגדרת Last Will Message (תישלח רק בהתנתקות לא מסודרת)
 client.will_set(WILL_TOPIC, payload="Publisher unexpected exit", qos=1, retain=False)
 
 print("Connecting to broker:", BROKER)
 client.connect(BROKER, PORT, keepalive=KEEP_ALIVE)
 client.loop_start()
 
-# המתנה עד שה-broker מאשר את החיבור (CONNACK)
 while not client.is_connected():
     time.sleep(0.1)
 
-# שליחת הודעות לשני תתי-הנושאים
 msg1 = f"Hello from sensor 1 (QoS={PUBLISH_QOS}, retain={RETAIN_FLAG})"
 msg2 = f"Hello from sensor 2 (QoS={PUBLISH_QOS}, retain={RETAIN_FLAG})"
 
